@@ -27,7 +27,6 @@ npm start         # serve the production build
 - **20 area pages** — Oxford, Summertown, Headington, Cowley, Abingdon, Banbury, Bicester, Witney, Didcot, etc.
 - **Reviews** — schema-driven reviews page with rating summary + `Review` structured data
 - **About**, **Contact** (quote form + map), **FAQ**, **Blog** (4 SEO articles)
-- **`/api/quote`** — serverless route that emails quote requests to your inbox
 
 ### Technical SEO
 - `LocalBusiness` JSON-LD on every page (NAP, geo, opening hours, aggregate rating, service catalogue)
@@ -54,25 +53,12 @@ image, replace the file in `public/images/` or update the path in `IMAGES`.
 
 ---
 
-## Email delivery (quote form → your inbox)
+## Quote form
 
-The quote form posts to `/api/quote`, which sends the lead straight to your inbox
-via **Resend** (free tier: 100 emails/day). If no API key is configured, it
-automatically falls back to opening the visitor's email client so you never miss a lead.
-
-1. Create a free account at <https://resend.com>
-2. Verify your domain `manandvanoxfordshire.co.uk`
-3. Copy `.env.example` to `.env.local` and paste your API key:
-
-```env
-RESEND_API_KEY=re_xxxxxxxxxxxx
-TO_EMAIL=info@manandvanoxfordshire.co.uk
-FROM_EMAIL=info@manandvanoxfordshire.co.uk
-```
-
-> **Note:** the sending address (`FROM_EMAIL`) must be on a domain you've verified in
-> Resend. During initial testing you can use `onboarding@resend.dev` as the sender,
-> but it will only deliver to your own account email.
+The quote form opens the visitor's email client pre-filled (`mailto:`), which works
+on any static host with zero setup. For leads delivered *directly* to your inbox
+without opening their email app, wire it to [Formspree](https://formspree.io) (a
+single client-side endpoint).
 
 ## Notes
 
@@ -85,12 +71,8 @@ FROM_EMAIL=info@manandvanoxfordshire.co.uk
 
 ## Deploying
 
-> **Full step-by-step guide** (Vercel, custom domain, email, Google Analytics,
-> Search Console, sitemap) is in **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
+This site is configured for **GitHub Pages** (static export via `output: "export"`).
+Full instructions are in **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
 
-This is a static-friendly Next.js app. Recommended hosts:
-
-- **Vercel** — `vercel` CLI, or connect the repo (zero config)
-- **Netlify** — build command `npm run build`, publish directory `.next` (or use `output: "export"` for pure static)
-
-Then point `manandvanoxfordshire.co.uk` at the deployment and submit `sitemap.xml` in Google Search Console.
+**Quick start:** enable Pages in the repo Settings → Pages → Source → **GitHub Actions**,
+then visit `https://icloudsit.github.io/manandvan/`.
