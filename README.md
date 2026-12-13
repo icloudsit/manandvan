@@ -85,6 +85,9 @@ FROM_EMAIL=info@manandvanoxfordshire.co.uk
 
 ## Deploying
 
+> **Full step-by-step guide** (Vercel, custom domain, email, Google Analytics,
+> Search Console, sitemap) is in **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
+
 This is a static-friendly Next.js app. Recommended hosts:
 
 - **Vercel** — `vercel` CLI, or connect the repo (zero config)

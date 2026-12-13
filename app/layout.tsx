@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyCall } from "@/components/StickyCall";
+import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { localBusinessJsonLd } from "@/lib/jsonld";
 import "./globals.css";
@@ -70,6 +71,9 @@ export const metadata: Metadata = {
     },
   },
   icons: { icon: "/icon.svg" },
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({
@@ -84,6 +88,7 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <StickyCall />
+        <Analytics />
         <JsonLd data={localBusinessJsonLd()} />
       </body>
     </html>
