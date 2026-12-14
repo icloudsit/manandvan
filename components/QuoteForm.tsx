@@ -15,8 +15,10 @@ const SERVICE_OPTIONS = [
   "Storage",
 ];
 
+type Status = "idle" | "loading" | "success" | "error";
+
 export function QuoteForm({ compact = false }: { compact?: boolean }) {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -33,14 +35,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
     setForm((f) => ({ ...f, [field]: value }));
   }
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    // Honeypot: bots fill hidden fields — pretend to succeed without sending.
-    if (form.website) {
-      setSent(true);
-      return;
-    }
-
+  function openMailto() {
     const subject = `Quote request — ${form.service}`;
     const body = [
       `Name: ${form.name}`,
@@ -53,21 +48,59 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       ``,
       `Details: ${form.details || "—"}`,
     ].join("\n");
-
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
   }
 
-  if (sent) {
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    // Honeypot — bots fill hidden fields; pretend success without sending.
+    if (form.website) {
+      setStatus("success");
+      return;
+    }
+    setStatus("loading");
+    try {
+      const res = await fetch("/contact.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json().catch(() => ({ ok: false }));
+      if (data && data.ok) {
+        setStatus("success");
+      } else {
+        openMailto();
+        setStatus("error");
+      }
+    } catch {
+      openMailto();
+      setStatus("error");
+    }
+  }
+
+  if (status === "success") {
     return (
       <div className="form-success">
         <CheckCircle size={40} />
         <h3>Thank you!</h3>
         <p>
-          We&apos;ve opened your email app with your details ready to send — or call
-          us directly on{" "}
+          Your quote request has been sent. We&apos;ll get back to you by email or
+          phone shortly.
+        </p>
+      </div>
+    );
+  }
+
+  if (status === "error") {
+    return (
+      <div className="form-success">
+        <CheckCircle size={40} />
+        <h3>Thank you!</h3>
+        <p>
+          We&apos;ve opened your email app with your details ready to send — or
+          call us directly on{" "}
           <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>.
         </p>
       </div>
@@ -164,8 +197,8 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         </label>
       </div>
       <div className="form-actions">
-        <button type="submit" className="btn btn-primary">
-          <Phone size={18} /> Get my free quote
+        <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
+          <Phone size={18} /> {status === "loading" ? "Sending…" : "Get my free quote"}
         </button>
         <span className="form-hint">No spam, no obligation — just a clear price.</span>
       </div>
