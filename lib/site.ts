@@ -13,7 +13,7 @@ export const SITE = {
   phone: "07733 154444",
   phoneDisplay: "07733 154444",
   phoneIntl: "+447733154444",
-  email: "info@manandvanoxfordshire.co.uk",
+  email: "manandvanoxfordshire@gmail.com",
   whatsapp: "https://wa.me/447733154444",
   gmb: "https://share.google/KyVwtBeaGtf6fdl0s",
 

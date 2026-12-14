@@ -51,7 +51,7 @@ $message .= "Preferred date: " . ($date !== '' ? $date : 'Flexible') . "\n";
 $message .= "\nDetails:\n" . ($details !== '' ? $details : '-') . "\n";
 
 // From a domain address (so SPF passes); reply goes to the visitor's email.
-$headers  = "From: Man and Van Oxfordshire <info@manandvanoxfordshire.co.uk>\r\n";
+$headers  = "From: Man and Van Oxfordshire <website@manandvanoxfordshire.co.uk>\r\n";
 $headers .= "Reply-To: " . ($email !== '' ? $email : $recipient) . "\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 

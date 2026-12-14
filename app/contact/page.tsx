@@ -9,7 +9,7 @@ import { Clock, Mail, MapPin, Phone, WhatsApp } from "@/components/icons";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us | Get a Free Quote — Man and Van Oxfordshire",
   description:
-    "Contact Man and Van Oxfordshire for a free quote. Call 07733 154444, email info@manandvanoxfordshire.co.uk or visit us in Summertown, Oxford. Open 7 days a week.",
+    "Contact Man and Van Oxfordshire for a free quote. Call 07733 154444, email manandvanoxfordshire@gmail.com or visit us in Summertown, Oxford. Open 7 days a week.",
   path: "/contact",
 });
 

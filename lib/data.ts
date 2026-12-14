@@ -510,7 +510,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How do I get a quote?",
-    a: "The quickest way is to call 07733 154444 or email info@manandvanoxfordshire.co.uk with the size of your move, your postcodes and your preferred date. We'll get back to you quickly with a clear, fixed price.",
+    a: "The quickest way is to call 07733 154444 or email manandvanoxfordshire@gmail.com with the size of your move, your postcodes and your preferred date. We'll get back to you quickly with a clear, fixed price.",
   },
 ];
 
