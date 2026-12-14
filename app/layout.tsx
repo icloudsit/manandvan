@@ -29,6 +29,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  alternates: { canonical: "/" },
   title: {
     default: `${SITE.name} | Man and Van, Removals & Courier in Oxford & Oxfordshire`,
     template: `%s | ${SITE.name}`,

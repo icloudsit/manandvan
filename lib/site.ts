@@ -4,7 +4,7 @@
 export const SITE = {
   name: "Man and Van Oxfordshire",
   legalName: "Man and Van Oxfordshire",
-  url: "https://www.manandvanoxfordshire.co.uk",
+  url: "https://manandvanoxfordshire.co.uk",
   domain: "manandvanoxfordshire.co.uk",
   tagline:
     "Reliable, affordable man and van, removals and courier services across Oxford & Oxfordshire",
