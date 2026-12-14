@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyCall } from "@/components/StickyCall";
 import { Analytics } from "@/components/Analytics";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { JsonLd } from "@/components/JsonLd";
 import { localBusinessJsonLd } from "@/lib/jsonld";
 import "./globals.css";
@@ -85,6 +86,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <body className={`${inter.variable} ${manrope.variable}`}>
+        <GoogleTagManager />
         <Header />
         <main>{children}</main>
         <Footer />
