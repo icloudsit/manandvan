@@ -71,9 +71,9 @@ export const metadata: Metadata = {
     },
   },
   icons: { icon: "/icon.svg" },
-  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
-    : undefined,
+  verification: {
+    google: "oGDgIbiihzqF8PTEVWiNkKzoHG6yTUtkMt6H3D8iIv0",
+  },
 };
 
 export default function RootLayout({
