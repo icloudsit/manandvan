@@ -1,0 +1,4 @@
+# Force www → non-www (301) so only one canonical version exists
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.manandvanoxfordshire\.co\.uk$ [NC]
+RewriteRule ^(.*)$ https://manandvanoxfordshire.co.uk/$1 [L,R=301]

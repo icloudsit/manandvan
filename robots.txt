@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://manandvanoxfordshire.co.uk
+Sitemap: https://manandvanoxfordshire.co.uk/sitemap.xml
