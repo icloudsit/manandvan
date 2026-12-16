@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, Cinzel } from "next/font/google";
 import { SITE } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -16,9 +16,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const manrope = Manrope({
+const cinzel = Cinzel({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-cinzel",
   display: "swap",
 });
 
@@ -84,8 +84,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB">
-      <body className={`${inter.variable} ${manrope.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${cinzel.variable}`}>
+      <body>
         <GoogleTagManager />
         <Header />
         <main>{children}</main>
